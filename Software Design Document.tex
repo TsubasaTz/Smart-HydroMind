@@ -88,6 +88,7 @@ When a user signs into the Smart HydroMind web application, they can view their 
     API & OpenWeather API and Web Push API with Notification API & OpenWeather API provides temperature of the location the user selects. Web Push delivers the reminder and Notification API displays it on the user's device. \\
     \hline
     \end{tabularx}
+    \caption{Technology Stack}
 \end{table}
 
 \subsection{System Workflow}
@@ -119,6 +120,7 @@ The Smart HydroMind web application workflow works as the following.
     Daily Goal Reached & All reminders are stop for the day. \\
     \hline
     \end{tabularx}
+    \caption{Reminder Logic}
 \end{table}
 
 Daily goal is the priority over weather and exercise, but reminders still account for these different conditions. If a reminder is sent and a user has yet to log another drink, the next time interval for reminders start from the time that the previous reminder was sent. 
@@ -169,6 +171,7 @@ In the case that users decline notifications or are on a device that doesn't sup
     reminder & User ID, Previous reminder time, Next reminder time & Tracks which reminders are due and when the next interval of reminders start \\
     \hline
     \end{tabularx}
+    \caption{Database Explanation Table}
 \end{table}
 
 Every water and exercise entry are saved to the user's account. Node.js checks for a valid user account before making changes to any saved records. Then the dashboard calculates the daily total by adding the water entries that are made during that day. Reminders reset once a new day starts. 

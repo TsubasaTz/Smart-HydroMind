@@ -1,0 +1,231 @@
+\documentclass[titlepage]{article}
+
+\usepackage[utf8]{inputenc} % Allows for UTF-8 encoding
+\usepackage{amsmath} %provides mathematical typesetting
+\usepackage{graphicx} % Required for inserting images
+\usepackage{hyperref} % For hyperlinks
+\usepackage{geometry} % Adjusts page layout
+\usepackage{fancyhdr} % Custom headers and footers 
+\usepackage{tabularx}
+\usepackage{array}
+
+% Page Layout
+\geometry{a4paper, margin=1in}
+
+% Title Information
+\title{Smart HydroMind \\ \large Software Design Document}
+\author{Maggie Nguyen}
+\date{December 2026}
+
+\begin{document}
+
+% Create title
+\maketitle
+
+% Custom Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{CAL STATE LA | CS3338}
+\fancyhead[C]{Software Design Document}
+\fancyhead[R]{Page \thepage}
+\fancyfoot[C]{}
+
+\tableofcontents
+\newpage
+
+\section{Version Table}
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    \textbf{Version} & \textbf{Date} & \textbf{Author} & Changes \\
+    \hline
+    v1.0 & 12/5/2026 & Maggie Nguyen & \ Initial design draft for water tracking with reminders \\
+    v2.0 & 12/6/2026 & Maggie Nguyen & \ Revised design to include technology stack \\
+    v3.0 & 12/10 & Maggie Nguyen & \ Planned snapshot. Record changes made for the document. \\
+    \hline
+    \end{tabular}
+    \caption{Version Table}
+\end{table}
+
+\section{Introduction}
+\subsection{Problem Statement}
+For many people, it can be easy to forget to hydrate during a busy day or lose track of how much you already had. But setting a mindlessly timed reminder for every 2 hours could interrupt someone's deep focus, or appear just as you finish taking a sip of water. Even if you did reach your goal of water intake per day, the reminder will mindlessly keep coming. 
+
+However with Smart HydroMind, it  addresses this problem by tracking water intake, letting the web application adjust reminder timing based on the weather, logged exercise, time since the last drink, and progress toward the user’s goal. It is no longer a mindless reminder, but a smart one. 
+
+\subsection{Purpose}
+The Smart HydroMind web application is a health wellness app that helps users track their water intake and build consistent hydration habits. Users can choose a daily goal, log how much they drink, and receive reminders that adjust based on local temperature, exercise that are logged, and time since their last water intake. This is all to progress towards the user set goal. The website is solely meant to help users reach a goal, not make medical recommendations. 
+
+\subsection{Intended Audience}
+This web application is intended for users who want to track their daily water intake and get reminders. 
+
+\subsection{Overview}
+When a user signs into the Smart HydroMind web application, they can view their daily progress, log water, enter exercise sessions, and manage their reminders. For example, if a user sets an 80 oz goal per day and logs drinks of 16 oz, 12 oz, and 12 oz, the dashboard displays 40 oz / 80 oz (50 percent). The web application keeps each drink as a separate entry so users can see when and how much they drank.
+
+\newpage 
+
+\section{System Architecture}
+
+\subsection{Technology and Deployment}
+\begin{table}[h!]
+    \centering
+    \renewcommand{\arraystretch}{1.3} % Adds vertical breathing room between rows
+    \begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}X|}
+    \hline
+    \textbf{Component} & \textbf{Technology} & \textbf{Role in Smart HydroMind} \\
+    \hline
+    Frontend & React.js & Displays the dashboard, water and exercise entries, history, and settings for the web application. \\
+    \hline
+    Backend & Node.js & Handles account requests, saves records, checks for weather, and calculates when reminders are sent. \\
+    \hline
+    Database & PostgreSQL & Stores all user accounts, user preferences, water entries, exercise entries, and notifications. \\
+    \hline
+    Web Server & Nginx & Serves the React website over HTTPS and forwards requests under \texttt{/api} to Node.js. \\
+    \hline
+    Hosting & AWS & Deployment of the web application using Amazon EC2 to run Nginx and Node.js with Amazon RDS for hosting PostgreSQL. \\
+    \hline
+    API & OpenWeather API and Web Push API with Notification API & OpenWeather API provides temperature of the location the user selects. Web Push delivers the reminder and Notification API displays it on the user's device. \\
+    \hline
+    \end{tabularx}
+\end{table}
+
+\subsection{System Workflow}
+The Smart HydroMind web application workflow works as the following. 
+
+\begin{enumerate}
+    \item The user opens the web application. React app gets serve by Nginx, so react sends a request like signing in or saving a water entry to the Node.js backend. 
+    \item Node.js verifies the user is valid and reads/write the account's records into PostgreSQL.
+    \item When a user logs water or execise, the dashboard gets updated and Node.js calculates for the next reminder. If weather based reminder are enable by the user, Node.js checks temperature data from OpenWeather API. 
+    \item Node.js checks for when reminders are due and confirm that they are still relevant to the user before sending them. For supported browsers, a service worker receives the push message and displays a notification even if the web application is closed. 
+\end{enumerate}
+
+\subsection{Reminder Logic}
+\begin{table}[h!]
+    \centering
+    \renewcommand{\arraystretch}{1.3} % Adds vertical breathing room between rows
+    \begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|}
+    \hline
+    \textbf{Condition} & \textbf{Reminder Behavior} \\
+    \hline
+    Normal Conditions & Sends a reminder about 2 hours after the most recent water entry logged by the user. If the user has no water entries for the day, then the reminder count starts when it's enabled. \\
+    \hline
+    Hot Weather Conditions & Take the 2-hour interval and shorten it to 1-hour intervals. However, in the case that weather data is unavailable or off, return to normal conditions. \\
+    \hline
+    Exercise In Session & Pause the regular reminder during a logged session and schedule a reminder at the end of the workout. \\
+    \hline
+    Daily Goal Nearly Reached & Increase the 2-hour interval to 3 or 4 hours to reduce reminder frequency. \\
+    \hline
+    Daily Goal Reached & All reminders are stop for the day. \\
+    \hline
+    \end{tabularx}
+\end{table}
+
+Daily goal is the priority over weather and exercise, but reminders still account for these different conditions. If a reminder is sent and a user has yet to log another drink, the next time interval for reminders start from the time that the previous reminder was sent. 
+
+Reminder logic for temperature, daily goal nearly reached, and exercise entries is to be finalized during implementation. 
+
+\subsection{Web Application Breakdown}
+The web application should consist of the following. 
+\begin{enumerate}
+    \item A sign up/ sign in page for users to create an account to sign in on. 
+    \item A main dashboard page that has today's total, daily goal, progress bar, and most recent water entries. 
+    \item An Add Water page that lets a user put a water entry for the amount drank in ounces to save into today's log. 
+    \item An Exercise Entry page that lets a user put an exercise entry, with a start and end time. 
+    \item A history page that lets users view previous water entries with daily totals. A weekly chart may be implemented in another version. 
+    \item A settings page that lets users update the daily goal, select a location for weather-based reminders, and manage notifications. 
+\end{enumerate}
+
+\section{User Interface} 
+This section should contain the how-to-use, database explanation, etc.
+\subsection{How To Use}
+\begin{enumerate}
+    \item Create an account or Sign in. Then enter a daily water goal in ounces.
+    \item User is directed to the dashboard; select Add Water, enter the amount in ounces and then Save. The drink should appears in the logs, with the daily total and progress bar updated.
+    \item Select Log Exercise Entry and enter a start time with an end time. Reminder notifications should update with each logged exercise entry. 
+    \item In Settings, select Enable Notifications and allow them when prompted by the browser. Weather-based reminders can be opted-in by selecting a location.
+    \item Click a History button to review previous water entries, exercise entries, and daily totals.
+\end{enumerate}
+In the case that users decline notifications or are on a device that doesn't support push notifications, users can still log water and view their intake progress towards their daily goal. 
+
+\subsection{Database Explanation}
+\begin{table}[h!]
+    \centering
+    \renewcommand{\arraystretch}{1.3} % Adds vertical breathing room between rows
+    \begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}X|}
+    \hline
+    \textbf{PostgreSQL} & \textbf{Information Stored} & \textbf{How It's Used} \\
+    \hline
+    user & User ID, Email, Password & Identifies the account and let's user sign in.  \\
+    \hline
+    userSettings & User ID, Daily Goals, Timezone, weather location, reminder preferences & Loads the user's setting and determines when each day starts for that user. \\
+    \hline
+    waterEntries & User ID, number of ounces, timestamp of the entry & Shows the drink history and calculates daily progress. \\
+    \hline
+    exerciseEntries & User ID, Start Time, End Time & Shows the workout entry with the start and end time. \\
+    \hline
+    pushNotification & User ID and Browser Push Notification Enabled & Allows for the backend to send reminders to the user's browser. \\
+    \hline
+    reminder & User ID, Previous reminder time, Next reminder time & Tracks which reminders are due and when the next interval of reminders start \\
+    \hline
+    \end{tabularx}
+\end{table}
+
+Every water and exercise entry are saved to the user's account. Node.js checks for a valid user account before making changes to any saved records. Then the dashboard calculates the daily total by adding the water entries that are made during that day. Reminders reset once a new day starts. 
+\newpage 
+
+\section{Glossary} 
+\begin{table}[h!]
+    \centering
+    \renewcommand{\arraystretch}{1.3} % Adds vertical breathing room between rows
+    \begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|}
+    \hline
+    \textbf{Term} & \textbf{Definition} \\
+    \hline
+    API & Application Programming Interface. Smart HydroMind uses APIs to get information from external services. \\
+    \hline
+    AWS & Amazon Web Services. This is a cloud platform that hosts Smart HydroMind \\
+    \hline
+    EC2 & Elastic Compute Cloud. The AWS service that runs Nginx and Node.js \\
+    \hline
+    HTTPS & Hypertext Transfer Protocol Secure. This is used to encrypt communication between a browser and a website.  \\
+    \hline
+    ID & Identifier. A value that identifies a User for the database. \\
+    \hline
+    RDS & Relational Database Service. The AWS service that hosts PostgreSQL. \\
+    \hline
+    SDD & Software Design Document. This document describes the Smart HydroMind web application design. \\
+    \hline
+    \end{tabularx}
+    \caption{Glossary Table}
+\end{table}
+\newpage
+
+\section{References} 
+\begin{table}[h!]
+    \centering
+    \renewcommand{\arraystretch}{1.3} % Adds vertical breathing room between rows
+    \begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|}
+    \hline
+    \textbf{Reference} & \textbf{Source Used} \\
+    \hline
+    React Quick Start & \href{https://react.dev/learn}{https://react.dev/learn} \\
+    \hline
+    Node.js & \href{https://nodejs.org/en/about}{https://nodejs.org/en/about} \\
+    \hline
+    PostgreSQL Tutorial & \href{https://www.postgresql.org/docs/current/tutorial.html}{https://www.postgresql.org/docs/current/tutorial.html} \\
+    \hline
+    Nginx Beginner's Guide & \href{https://nginx.org/en/docs/beginners_guide.html}{https://nginx.org/en/docs/beginners_guide.html} \\
+    \hline
+    Amazon EC2 & \href{https://aws.amazon.com/ec2/}{https://aws.amazon.com/ec2/} \\
+    \hline
+    Amazon RDS for PostgreSQL & \href{https://aws.amazon.com/rds/postgresql/}{https://aws.amazon.com/rds/postgresql/} \\
+    \hline
+    Open Weather API & \href{https://openweathermap.org/}{https://openweathermap.org/} \\
+    \hline
+    Notification API & \href{https://developer.mozilla.org/en-US/docs/Web/API/Notification}{https://developer.mozilla.org/en-US/docs/Web/API/Notification} \\
+    \hline
+    \end{tabularx}
+\end{table}
+
+\end{document}

@@ -1,0 +1,225 @@
+\documentclass[titlepage]{article}
+
+\usepackage[utf8]{inputenc} % Allows for UTF-8 encoding
+\usepackage{amsmath} %provides mathematical typesetting
+\usepackage{graphicx} % Required for inserting images
+\usepackage{hyperref} % For hyperlinks
+\usepackage{geometry} % Adjusts page layout
+\usepackage{fancyhdr} % Custom headers and footers 
+\usepackage{tabularx}
+\usepackage{array}
+
+% Page Layout
+\geometry{a4paper, margin=1in}
+
+% Title Information
+\title{Smart HydroMind \\ \large Software Requirement Specification}
+\author{Maggie Nguyen, Mayleth Hernandez, Princess Moran, Carlos Silva, Cheryl Wijaya}
+\date{December 2026}
+
+\begin{document}
+
+% Create title
+\maketitle
+
+% Custom Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{CAL STATE LA | CS3338}
+\fancyhead[C]{Software Requirement Specification}
+\fancyhead[R]{Page \thepage}
+\fancyfoot[C]{}
+
+\tableofcontents
+\newpage
+
+\section{Version Table}
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    \textbf{Version} & \textbf{Date} & \textbf{Author} & Changes \\
+    \hline
+    v1.0 & 12/8/2026 & Maggie Nguyen & \ Created the initial SRS for HydroSmart\\
+    \hline
+    \end{tabular}
+    \caption{Version Table}
+\end{table}
+
+\section{Introduction}
+\subsection{Purpose}
+This document defines the requirements for Smart HydroMind, a web application that helps users track their water intake, and receive smart reminders all throughout the day. This document also describes what users can do and how websites interact with external services. The team will be able to verify that features of the web application work as intended. 
+
+\subsection{Intended Audience}
+This document is intended for the development team, CS3338 instructor, and all individuals reviewing or testing the project. This web application is intended for people who want to track their water intake to build towards daily goal chosen for themselves. 
+
+\subsection{Problem Statement}
+On a busy day, people can forget to hydrate or lose track of how much they already had. Yet by having a fixed reminder can become redundant, appear when someone already had a drink, in the middle of a workout, or past a goal they already reached. With Smart HydroMind, it uses the individuals water entries, exercise entries, daily progress, and weather to determine when a reminder should be sent. 
+
+\subsection{Scope and Overview}
+The release of version 1.0 includes the account creation, the dashboard, the water and exercise entry, the water intake history, and browser reminders. Users can enter their workout manually, giving a start and end time. Later on in version 2.0 a weekly chart may be added later. Overall, Smart HydroMind is a wellness tool and every user can choose their own daily water goal to hit.  
+\newpage 
+
+\section{External Interface Requirements}
+\subsection{User Interface}
+\begin{table}[h!]
+    \centering
+    \renewcommand{\arraystretch}{1.3} % Adds vertical breathing room between rows
+    \begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|}
+    \hline
+    \textbf{Page} & \textbf{Required Behavior} \\
+    \hline
+    Sign Up / Sign In & Gives the forms to create an account or sign in. Displays a clear message when the information a user puts is invalid. \\
+    \hline
+    Dashboard & Shows the water total of today, the daily goal, progress towards daily goal as a percentage and the top 5 recent drink entries \\
+    \hline
+     Add Water & Lets a user enter and save the amount of water drank in fluid ounces. \\
+    \hline
+    Exercise Entry & Lets a user enter a workout start and end time. \\
+    \hline
+    History & Shows all the past drink entries with the date, time, amount in fluid ounces, and daily totals. \\
+    \hline
+    Settings & Lets a user update the daily water goal, manage notifications they receive, and select a location for weather-based reminders. \\
+    \hline
+    \end{tabularx}
+    \caption{User Interface}
+\end{table}
+
+\subsection{Software Interfaces}
+\begin{table}[h!]
+    \centering
+    \renewcommand{\arraystretch}{1.3} % Adds vertical breathing room between rows
+    \begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|}
+    \hline
+    \textbf{Interface} & \textbf{Requirement} \\
+    \hline
+    React.js frontend and Node.js backend & The website shall send account, water log, exercise log, and setting requests to the backend, and display the results \\
+    \hline
+    Node.js and PostgreSQL & The backend shall save and retrieve the user account records, preferences, water entries, exercise entries, and reminder information.\\
+    \hline
+     Nginx and AWS & This web application shall be hosted on AWS. Nginx shall serve the React website over HTTPS and forward the API request to Node.js \\
+    \hline
+    OpenWeather API & The backend shall request for the current temperature of the user's selected location, in order to deliver weather based reminders to the frontend.\\
+    \hline
+    Web Push API and Notification API & This website shall allow users to receive reminders on supported browsers. Web Push shall deliver those reminders and Notifications API will display them.  \\
+    \hline
+    \end{tabularx}
+    \caption{Software Interface}
+\end{table}
+
+\newpage
+
+\section{Functional Requirements}
+\subsection{Accounts, Tracking, and Settings}
+\begin{table}[h!]
+    \centering
+    \renewcommand{\arraystretch}{1.3} % Adds vertical breathing room between rows
+    \begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|}
+    \hline
+    \textbf{ID} & \textbf{Requirement} \\
+    \hline
+    FR01 & The system shall allow users to create an account, sign in and out. \\
+    \hline
+    FR02 & The system shall allow each user to set and update a daily water goal in fluid ounces.\\
+    \hline
+    FR03 & The system shall save every valid water entry with the amount in fluid ounces, along with the timestamp. All zero, negative, or nonnumeric entries will be rejected. \\
+    \hline
+    FR04 & The system shall update the daily total and progress percentage after a drink entry is logged, or if the daily goal is changed. It should calculate daily totals using the user's local time and date.\\
+    \hline
+    FR05 & The system shall let users view previous drink entries and daily totals. \\
+    \hline
+    FR06 & The system shall accept a workout start and end time to determine when smart reminders should be sent.\\
+    \hline
+    FR07 & The system shall let users turn browser reminders and weather based reminders on or off. \\
+    \hline
+    \end{tabularx}
+    \caption{Accounts, Tracking, and Settings}
+\end{table}
+
+\subsection{Adaptive Reminders}
+\begin{table}[h!]
+    \centering
+    \renewcommand{\arraystretch}{1.3} % Adds vertical breathing room between rows
+    \begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|}
+    \hline
+    \textbf{ID} & \textbf{Requirement} \\
+    \hline
+    FR08 & In normal conditions, the first reminder will be sent in two hours after the first logged drink. If the user has no logged drink for the day, the interval begins when reminders are enabled. \\
+    \hline
+    FR09 & The system shall shorten the regular intervals for reminders when the temperature reaches a configured hot weather threshold. However, if weather data is unavailable, the system will use the normal intervals before applying any other reminder rules. \\
+    \hline
+    FR10 & The system will pause regular reminders during a logged workout and make reminders due after the end time. \\
+    \hline
+    FR11 & The system shall lengthen the regular intervals when user are close to their daily goal, and any remaining reminders for that day will be canceled once the daily goal is reached. Daily goal completion is a priority over weather and exercise.\\
+    \hline
+    FR12 & The system shall only send reminders to users who enable reminders for their browser.  \\
+    \hline
+    \end{tabularx}
+    \caption{Adaptive Reminders}
+\end{table}
+
+\newpage 
+
+\section{Nonfunctional Requirements}
+\subsection{Technology and Deployment}
+\begin{table}[h!]
+    \centering
+    \renewcommand{\arraystretch}{1.3} % Adds vertical breathing room between rows
+    \begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}X|}
+    \hline
+    \textbf{ID} & \textbf{Category} & \textbf{Requirement} \\
+    \hline
+    NFR01 & Usability & The dashboard shall display progress as a progress bar with a percentage. \\
+    \hline
+    NFR02 & Accessibility & Sign-in, water entries, exercise entries, drink history, and settings controls should have visible labels and be usable with a keyboard and mouse.\\
+    \hline
+    NFR03 & Responsive Layout & The dashboard and main forms should be usable on desktop and mobile browsers. \\
+    \hline
+    NFR04 & Security & The system shall use HTTPS, store passwords as hashes, and restrict access to each user account and records to its authenticated user. \\
+    \hline
+    NFR05 & Reliability & Water logging, history, and daily progress will be available even if OpenWeather API is down or disabled. \\
+    \hline
+    NFR06 & Data Consistency & A saved entry will be displayed on the dashboard, daily total, and water history page. If the save fails, an error message should show, and daily totals remain the same.\\
+    \hline
+    \end{tabularx}
+    \caption{Nonfunctional Requirements}
+\end{table}
+
+\section{Legal and Ethical Considerations} 
+\subsection{User Data}
+Smart HydroMind will only collect information required to provide its features. This includes the user's email address, daily water goals, water and exercise entries, and reminder preferences. In the case that a user enables weather based reminders, the website will use the location that the user selects. The web application explains why these kinds of information is collected, what that information is used for, and which features are optional. 
+\subsection{Database Storing}
+When it comes to storing data, only account information, preferences, and activity logs are saved into PostgreSQL. Passwords are stored as hashes, and the backend will verify that only authenticated users can access their own records. Before a full public release, the project team will determine how long user data is kept, and how deleted records are to be dealt with. 
+\subsection{Moral Dilemmas}
+Smart HydroMind balances useful reminders with the risk of unintentionally pressuring users to meet a daily goal. To counter this pressure, users are allowed to pick their own daily goals, and reminders that are sent shall use neutral language. 
+\subsection{Third-Party Services}
+The web application will send the OpenWeather API only the location information required to retrieve current temperatures. Any account details, records, water and exercise entries, and preferences are excluded from weather requests. Before a full public release, the project team will review the terms of hosting, weather, and notification services. 
+\newpage 
+
+\section{Glossary} 
+\begin{table}[h!]
+    \centering
+    \renewcommand{\arraystretch}{1.3} % Adds vertical breathing room between rows
+    \begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|}
+    \hline
+    \textbf{Term} & \textbf{Definition} \\
+    \hline
+    API & Application Programming Interface. Smart HydroMind uses APIs to get information from external services. \\
+    \hline
+    AWS & Amazon Web Services. This is a cloud platform that hosts Smart HydroMind. \\
+    \hline
+    FR & Functional Requirement. A behavior the system has to support.\\
+    \hline
+    HTTPS & Hypertext Transfer Protocol Secure. This is used to encrypt communication between a browser and a website.  \\
+    \hline
+    ID & Identifier. A value that identifies a User for the database. \\
+    \hline
+    NFR & Nonfunctional Requirement. A quality standard the system has to meet, such as usability, security, or reliability. \\
+    \hline
+    SRS & Software Requirements Specification. This document defines what the system will do and how the behaviors are verified. \\
+    \hline
+    \end{tabularx}
+    \caption{Glossary Table}
+\end{table}
+
+\end{document}

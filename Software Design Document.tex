@@ -9,6 +9,7 @@
 \usepackage{tabularx}
 \usepackage{array}
 
+
 % Page Layout
 \geometry{a4paper, margin=1in}
 
@@ -100,7 +101,7 @@ The Smart HydroMind web application workflow works as the following.
     \item When a user logs water or execise, the dashboard gets updated and Node.js calculates for the next reminder. If weather based reminder are enable by the user, Node.js checks temperature data from OpenWeather API. 
     \item Node.js checks for when reminders are due and confirm that they are still relevant to the user before sending them. For supported browsers, a service worker receives the push message and displays a notification even if the web application is closed. 
 \end{enumerate}
-
+\newpage
 \subsection{Reminder Logic}
 \begin{table}[h!]
     \centering

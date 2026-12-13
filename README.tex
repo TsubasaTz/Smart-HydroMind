@@ -1,0 +1,76 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 \\documentclass[11pt, letterpaper]\{article\}\
+\
+\\usepackage[utf8]\{inputenc\}\
+\\usepackage[T1]\{fontenc\}\
+\\usepackage[margin=1in]\{geometry\}\
+\\usepackage\{xcolor\}\
+\\usepackage[colorlinks=true, urlcolor=blue, linkcolor=black]\{hyperref\}\
+\\usepackage\{minted\}      \
+\\usepackage\{enumitem\}    \
+\\usepackage\{booktabs\}   \
+\
+\\setminted\{\
+    bgcolor=gray!8,\
+    fontsize=\\small,\
+    frame=lines,\
+    framesep=2mm,\
+    breaklines=true\
+\}\
+\\newcommand\{\\code\}[1]\{\\colorbox\{gray!12\}\{\\texttt\{#1\}\}\}\
+\
+\\title\{\\textbf\{Smart-HydroMind\} \\\\ \\large README\}\
+\\author\{CS3338 Final Project\}\
+\\date\{\\today\}\
+\
+\\begin\{document\}\
+\\maketitle\
+\
+\\section\{Introduction\}\
+\\noindent Smart-HydroMind will provide ease of mind to individuals who forget to drink water or get annoyed at other reminders to drink water, since everybody is different, and what works for one reason doesn't work for all. We used a variety of tools to create this project, testRail, docker-compose.yml files, Jira, and Github for documentation.\
+\
+\
+\\section\{Overview\}\
+Our Jira site can be found here:\\href\{https://smart-hydromind.atlassian.net/jira/software/projects/KAN/boards/2?filter=&groupBy=none\}\{\\code\{Jira Link\}\}\
+\
+\
+\\section\{Installation\}\
+Clone the repository and install dependencies using your terminal:\
+To be able to run this project on your local device, make sure to clone the repository and open via the terminal or in preferred Code Editor:\
+\\begin\{minted\}\{bash\}\
+git clone https://github.com/TsubasaTz/Smart-HydroMind.git\
+cd Smart-HydooMind\
+git pull\
+\\end\{minted\}\
+\
+\\section\{Usage\}\
+Running all the scripts once you git pull the latest version will make sure the entire project is up-to-date. The docker-compose.yml file will help you make sure you have all the containers installed to run the Docker images. \
+\
+All the other documents shown in the GitHub are our reports and documentation files that would be handy to familiarize oneself with to fully grasp the project's concept. \
+\
+\\section\{Project Structure\}\
+\\begin\{minted\}\{text\}\
+Smart-HydroMind/\
+\uc0\u9500 \u9472 \u9472  .dockerignore                            #Ingnoring all commands that aren't necessary\
+\uc0\u9500 \u9472 \u9472  DockerFile                               #Dockerfile to build our custom images\
+\uc0\u9500 \u9472 \u9472  docker-compose.yml                       #Composing Docker containers and files/image\
+\uc0\u9500 \u9472 \u9472  Overall_Test_Report.pdf                  #The Report after running TestRail Tests\
+\uc0\u9500 \u9472 \u9472  README.tex                               #README explaining how everything works \
+\uc0\u9500 \u9472 \u9472  Smart-HydroMind-Workflow.drawio.png      #Diagram showing how the system works\
+\uc0\u9500 \u9472 \u9472  Snapshot_2_Report.pdf                    #The Report after running TestRail Tests\
+\uc0\u9500 \u9472 \u9472  Snapshot_3_Report.pdf                    #The Report after running TestRail Tests\
+\uc0\u9500 \u9472 \u9472  Snapshot_4_Report.pdf                    #The Report after running TestRail Tests\
+\uc0\u9500 \u9472 \u9472  Software Design Document.tex             #Structure behind Design\
+\uc0\u9500 \u9472 \u9472  Software Requirement Specification.tex   #Requirements needed\
+\uc0\u9492 \u9472 \u9472  TestRail_Documentation.tex               #The overall TestRail Documentation Report\
+\\end\{minted\}\
+\
+\
+\\end\{document\}\
+}

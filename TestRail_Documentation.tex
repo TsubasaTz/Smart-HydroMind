@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,tabularx,hyperref}
+\title{Smart HydroMind\\TestRail Documentation}
+\author{Cheryl Wijaya\\CS3338 -- Final Team Project}
+\date{December 2026}
+\begin{document}
+\maketitle
+\section{Testing Objectives}
+The purpose of this testing plan is to define how the proposed Smart HydroMind web application would be evaluated for functionality, reliability, input validation, and integration. TestRail was used to organize manual test cases, create snapshot test runs, and generate summary reports. Each case defines preconditions, testing steps, and expected results.
+\section{Test Case Coverage}
+The project contains 17 unique test cases organized into six sections.
+\begin{tabularx}{\textwidth}{@{}lXr@{}}
+\toprule Section & Planned coverage & Cases\\\midrule
+Hydration Tracking & Record, update, and delete water entries; reject negative amounts; prevent duplicate submissions. & 5\\
+Exercise Tracking & Record exercise activities and reject invalid durations. & 2\\
+Daily Progress & Set hydration goals and calculate progress. & 2\\
+Smart Reminders & Send reminders, suppress reminders after reaching the goal, postpone reminders after recent intake, and handle notification failures or delays. & 4\\
+Weather API & Retrieve weather data and handle API failures. & 2\\
+Database and Error Handling & Preserve hydration records and handle denied notification permissions. & 2\\\midrule
+Total && 17\\\bottomrule
+\end{tabularx}
+\section{Snapshot Test Runs}
+Snapshot 2 focuses on core functionality, including hydration tracking, exercise tracking, and daily progress. Snapshot 3 focuses on smart reminders, weather integration, database persistence, and error handling. Snapshot 4 includes all 17 cases for planned system and regression testing.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule Run & Planned & Passed & Failed & Untested\\\midrule
+Snapshot 2 & 9 & 0 & 0 & 9\\
+Snapshot 3 & 8 & 0 & 0 & 8\\
+Snapshot 4 & 17 & 0 & 0 & 17\\\midrule
+Total & 34 & 0 & 0 & 34\\\bottomrule
+\end{tabular}
+\end{center}
+The total of 34 represents test instances across runs, not 34 unique test cases.
+\section{Jira Traceability}
+The following potential issues identified in Jira are addressed by planned TestRail cases. These are anticipated risks, not confirmed defects.
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule Jira ID & Potential issue & Planned test coverage\\\midrule
+KAN-10 & Weather API data unavailable & Weather API failure handling (C58).\\
+KAN-11 & Notification fails or is delayed & Reminder delivery (C54) and failed or delayed notification handling.\\
+KAN-12 & Invalid or duplicate water intake entry & Negative intake validation (C47) and duplicate submission prevention.\\\bottomrule
+\end{tabularx}
+\section{TestRail Reports}
+Four Runs (Summary) reports were generated in TestRail: Snapshot 2, Snapshot 3, Snapshot 4, and an overall summary combining all three runs. The overall summary provides an additional consolidated view of the planned testing. The reports contain status summaries, activity, progress, and test lists.
+\section{Testing Limitations and Future Work}
+Smart HydroMind is a proposed software design. No working implementation was tested, so all test instances remain Untested. Zero recorded failures does not establish that the application is defect-free. Once an implementation is available, the team should execute the cases, compare actual and expected results, record defects in Jira, and repeat regression tests after fixes. The test plan should also be reviewed against the final software requirements and snapshot objectives.
+\section{References}
+\begin{itemize}
+\item Smart HydroMind TestRail reports: Snapshots 2, 3, 4 and Overall Test Summary.
+\item CS3338 Final Project -- Smart HydroMind assignment breakdown.
+\item Jira: \url{https://smart-hydromind.atlassian.net/}
+\item GitHub: \url{https://github.com/TsubasaTz/Smart-HydroMind}
+\end{itemize}
+\end{document}

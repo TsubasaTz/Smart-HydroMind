@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,tabularx,hyperref,enumitem}
+\setlist[itemize]{nosep}
+\title{Smart HydroMind\\Snapshot Objectives}
+\author{Princess Moran\\CS3338 -- California State University, Los Angeles}
+\date{December 2026}
+\begin{document}
+\maketitle
+\section{Introduction}
+Smart HydroMind is a proposed personal hydration tracking web application. It helps users log water intake and exercise, track progress toward a self-selected daily goal, and receive adaptive hydration reminders based on recent intake, exercise, weather, and daily progress. It is a wellness tool, not a source of medical recommendations.
+
+This document outlines four proposed development snapshots. The objectives describe planned design and testing activities rather than verified implementation or test results.
+
+\section{Snapshot 1: Initial Planning}
+\textbf{Objective:} Establish the project foundation and plan the first two to four months of development.
+\begin{itemize}
+\item Define the project scope, intended users, and functional and nonfunctional requirements.
+\item Select React.js, Node.js, PostgreSQL, Nginx, and AWS (EC2 and RDS). Identify the base dependencies and Docker services.
+\item Establish GitHub for version control and Jira for task delegation and sprint planning.
+\item Prepare the initial SDD, SRS, README, Design Specification, and workflow diagram.
+\end{itemize}
+\textbf{Expected outcome:} An initial architecture, documented requirements, and assigned development tasks. The team presentation documents the selected stack and an established Jira board.
+
+\section{Snapshot 2: Core Hydration Tracking}
+\textbf{Objective:} Design the account, hydration logging, and progress tracking features.
+\begin{itemize}
+\item Plan account creation, sign-in, sign-out, and user-defined daily water goals in fluid ounces.
+\item Design water entries with timestamps, exercise entries with start and end times, and intake history.
+\item Design the dashboard to display daily totals, goal progress, and recent entries.
+\item Define PostgreSQL storage and validation requirements, including rejection of invalid water entries.
+\item Add Jira tasks and identify required libraries and Docker configuration changes.
+\item Update the SDD, SRS, README, Design Specification, workflow, and snapshot objectives; include the Snapshot 2 TestRail report.
+\end{itemize}
+\textbf{Testing objectives:} Account access, valid and invalid water entries, daily totals, goal changes, exercise entries, and data consistency.
+
+\textbf{Expected outcome:} A documented design for core hydration tracking and its initial test cases.
+
+\section{Snapshot 3: Adaptive Reminders}
+\textbf{Objective:} Design adaptive hydration reminders and external service integration.
+\begin{itemize}
+\item Plan OpenWeather API integration using the user's selected location.
+\item Define reminder timing based on recent water intake, temperature, exercise sessions, and progress toward the daily goal.
+\item Plan browser reminders using the Web Push API and Notification API, subject to user permission.
+\item Preserve core tracking when weather data is unavailable or notifications are disabled.
+\item Add Jira tasks and identify additional dependencies and Docker configuration changes, if needed.
+\item Update the SDD, SRS, README, Design Specification, workflow, and snapshot objectives; include the Snapshot 3 TestRail report.
+\end{itemize}
+\textbf{Testing objectives:} Weather API failure, notification failure or delay, exercise-based reminder pauses, goal completion, and notification permissions.
+
+\textbf{Expected outcome:} A documented adaptive reminder design and expanded testing strategy.
+
+\section{Snapshot 4: Final Review}
+\textbf{Objective:} Finalize the design documentation, review testing, and identify future work.
+\begin{itemize}
+\item Review the SDD, SRS, README, Design Specification, Docker Compose configuration, and workflow for consistency.
+\item Review dependencies, Jira tasks, and potential bugs.
+\item Review security requirements, including HTTPS, password hashing, and authenticated access to user records.
+\item Review accessibility, responsive layout, error handling, and data consistency requirements.
+\item Include the Snapshot 4 TestRail report and final snapshot reflection.
+\item Organize final documents in GitHub and prepare the recorded presentation.
+\end{itemize}
+\textbf{Testing objectives:} Review core tracking, adaptive reminders, data consistency, and previously identified potential bugs. Actual pass/fail results belong in the team's TestRail reports.
+
+\textbf{Expected outcome:} A consistent set of software planning and design documents ready for final submission.
+
+\section{Snapshot Reflection}
+The four snapshots divide Smart HydroMind into manageable stages: initial planning, core hydration tracking, adaptive reminders, and final review. GitHub supports version control, Jira supports task management, Docker supports environment planning, TestRail supports testing documentation, and LaTeX supports formal documentation. The incremental approach helps the team maintain consistency as requirements and design decisions evolve.
+
+\section{Future Work}
+\begin{itemize}
+\item Add weekly hydration charts to visualize progress over time.
+\item Refine reminder logic for temperature, exercise, and daily goal progress.
+\item Establish data retention and deletion policies before public release.
+\item Review third-party hosting, weather, and notification service terms before deployment.
+\end{itemize}
+
+\section{References}
+\begin{itemize}
+\item CS3338 Final Project Instructions -- Smart HydroMind, Fall 2026.
+\item Smart HydroMind Final Team Presentation, December 2026 (SDD, SRS, and Jira sections).
+\item Project repository: \url{https://github.com/TsubasaTz/Smart-HydroMind}
+\end{itemize}
+\end{document}
